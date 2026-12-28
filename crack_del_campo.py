@@ -201,15 +201,31 @@ def informe_pdf(row,cat,serie_h,desde,hasta,recomendaciones,rank,total):
     nombres={'autotrac':'AutoTrac','control_secciones':'Control de secciones','autopath':'AutoPath','turn_automation':'Automatización de maniobras','pulsacion':'Pulsación','ocio_controlable':'Control de motivos ociosos'}
     texto(.07,.635,'INDICADORES DEL PERÍODO',11,'#166534',True)
     for i,c in enumerate(cols):
-        yy=.608-i*.029;texto(.09,yy,nombres[c],9);texto(.64,yy,fmt(row.get(c)),9,'#166534',True)
-    chart_y=.305 if cat=='ELITE' else .365
-    texto(.07,chart_y+.095,'EVOLUCIÓN SEMANAL',11,'#166534',True)
-    ax=fig.add_axes([.12,chart_y-.045,.77,.12]);ev=evolucion(serie_h,cols)
-    if not ev.empty:
-        for c in cols:ax.plot(ev.index,ev[c],marker='o',markersize=2,label=nombres[c])
-        ax.legend(fontsize=6,ncol=3,loc='upper center',bbox_to_anchor=(.5,-.36))
-    else:ax.text(.5,.5,'Sin datos semanales',ha='center',va='center',transform=ax.transAxes)
-    ax.set_ylim(0,100);ax.grid(alpha=.2);ax.tick_params(labelsize=7);fig.autofmt_xdate(rotation=0)
+        # Indicadores compactos en Elite para separar el gráfico de las recomendaciones.
+        yy = .608 - i * (.025 if cat == 'ELITE' else .029)
+        letra = 8 if cat == 'ELITE' else 9
+        texto(.09, yy, nombres[c], letra)
+        texto(.64, yy, fmt(row.get(c)), letra, '#166534', True)
+
+    # Gráfico elevado y leyenda situada dentro de un espacio reservado.
+    # La última línea de recomendaciones comienza en y=.211.
+    chart_y = .385 if cat == 'ELITE' else .395
+    texto(.07, chart_y + .080, 'EVOLUCIÓN SEMANAL', 11, '#166534', True)
+    ax = fig.add_axes([.12, chart_y - .015, .77, .095])
+    ev = evolucion(serie_h, cols)
+    if not ev.empty and ev.notna().any().any():
+        for c in cols:
+            if ev[c].notna().any():
+                ax.plot(ev.index, ev[c], marker='o', markersize=2, label=nombres[c])
+        ax.legend(fontsize=5.2, ncol=3, loc='upper center',
+                  bbox_to_anchor=(.5, -.43), frameon=False,
+                  columnspacing=.7, handlelength=1.2)
+    else:
+        ax.text(.5, .5, 'Sin datos semanales', ha='center', va='center', transform=ax.transAxes)
+    ax.set_ylim(0, 100)
+    ax.grid(alpha=.2)
+    ax.tick_params(axis='both', labelsize=6)
+    ax.tick_params(axis='x', labelrotation=20)
     texto(.07,.235,'RECOMENDACIONES',11,'#166534',True)
     import textwrap
     y=.211
@@ -263,8 +279,14 @@ with tab2:
             else:
                 ix=st.selectbox('Seleccionar participante',res.index,format_func=lambda i:f"{res.loc[i,'organizacion']} | {res.loc[i,'operario']} | {res.loc[i,'numero_serie']}")
                 row=res.loc[ix];cat=row['categoria'];clave='score_basic' if cat=='BASIC' else 'score_elite'
-                pobl=todos[(todos.categoria==cat)&todos[clave].notna()].sort_values(clave,ascending=False)
-                rank=next((i+1 for i,s in enumerate(pobl.numero_serie) if s==row.numero_serie),None)
+                # Posición global dentro de la categoría: sin filtro de sucursal,
+                # organización ni necesidad de intervención. Incluye a todos los
+                # participantes de esa categoría en el denominador.
+                pobl = todos[todos.categoria.eq(cat)].sort_values(
+                    [clave, 'numero_serie'], ascending=[False, True], na_position='last'
+                ).reset_index(drop=True)
+                posiciones = pobl.index[pobl.numero_serie.eq(row.numero_serie)].tolist()
+                rank = (posiciones[0] + 1) if posiciones and pd.notna(row[clave]) else None
                 serie_h=hist[hist.numero_serie.eq(row.numero_serie)]
                 st.metric('Score '+cat,scorefmt(row[clave]));st.metric('Posición general',f'{rank} de {len(pobl)}' if rank else 'Sin posición')
                 cols=BASIC if cat=='BASIC' else ELITE+['ocio_controlable']
