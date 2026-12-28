@@ -92,6 +92,15 @@ periodo_df=consolidar(base)
 if inter!='Todas':periodo_df=periodo_df[periodo_df.necesidad_intervencion.eq(inter)]
 base=base[base.numero_serie.isin(periodo_df.numero_serie)]
 st.sidebar.caption(f'{len(periodo_df)} máquinas seleccionadas')
+with st.expander('Diagnóstico de datos y filtros'):
+    st.write('Registros de máquinas y semanas cargados:', len(df))
+    st.write('Máquinas únicas:', df['numero_serie'].nunique())
+    st.write('Registros con AutoTrac:', df['autotrac'].notna().sum())
+    st.write('Registros con control de secciones:', df['control_secciones'].notna().sum())
+    st.write('Registros después de filtros:', len(base))
+    st.write('Máquinas consolidadas:', len(periodo_df))
+    st.write('Período de datos:', str(minf), 'a', str(maxf))
+    st.write('Primeros registros:', df[['numero_serie','categoria','fecha_inicio','fecha_fin','autotrac','control_secciones']].head(8))
 
 def informe_pdf(row,cat,serie_h,desde,hasta,recomendaciones,rank,total):
     from matplotlib.patches import FancyBboxPatch
@@ -148,7 +157,11 @@ with tab1:
             st.subheader('Indicadores tecnológicos')
             st.dataframe(pd.DataFrame({'Indicador':cols,'Promedio (%)':[d[c].mean() for c in cols]}),hide_index=True,use_container_width=True)
             st.subheader('Evolución semanal')
-            ev=evolucion(h,cols+[clave]);st.line_chart(ev) if not ev.empty else st.info('Sin evolución disponible')
+            ev = evolucion(h, cols + [clave])
+            if not ev.empty and ev.notna().any().any():
+                st.line_chart(ev)
+            else:
+                st.info('Sin evolución disponible para los filtros seleccionados.')
             st.subheader('Ranking '+cat.title())
             ranking=d[d[clave].notna()].sort_values(clave,ascending=False).copy();ranking.insert(0,'Posición',range(1,len(ranking)+1))
             mostrar=['Posición','organizacion','operario','numero_serie','sucursal',clave]+cols+['necesidad_intervencion']
