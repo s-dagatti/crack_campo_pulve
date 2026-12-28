@@ -14,10 +14,41 @@ def norm(s):
 def normalizar_encabezados(df,mapping):
     d=df.copy();d.columns=[mapping.get(norm(c),norm(c)) for c in d.columns];return d
 def serial(s):return re.sub('[^A-Z0-9]','',str(s).strip().upper())
-def fechas(d):
-    for c in ('fecha_inicio','fecha_fin'):
-        if c in d:d[c]=pd.to_datetime(d[c],dayfirst=True,errors='coerce').dt.normalize()
-    return d
+def fechas(df):
+    df = df.copy()
+
+    for columna in ["fecha_inicio", "fecha_fin"]:
+        if columna not in df.columns:
+            continue
+
+        valores = df[columna].astype("string").str.strip()
+
+        # Extraer fechas de Operations Center: DD/MM/AAAA
+        fechas_locales = valores.str.extract(
+            r"^(\d{1,2}/\d{1,2}/\d{4})",
+            expand=False
+        )
+
+        fechas_convertidas = pd.to_datetime(
+            fechas_locales,
+            format="%d/%m/%Y",
+            errors="coerce"
+        )
+
+        # Admitir también fechas ISO ya normalizadas
+        fechas_iso = pd.to_datetime(
+            valores.where(fechas_locales.isna()),
+            format="mixed",
+            errors="coerce"
+        )
+
+        df[columna] = (
+            fechas_convertidas
+            .fillna(fechas_iso)
+            .dt.normalize()
+        )
+
+    return df
 def num(s):
     return pd.to_numeric(s.astype('string').str.replace('%','',regex=False).str.replace(',','.',regex=False).str.strip(),errors='coerce').clip(0,100)
 def cargar_datos():
