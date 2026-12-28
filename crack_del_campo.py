@@ -56,9 +56,11 @@ st.sidebar.caption('Usuario: '+st.session_state['pulv_usuario'])
 if st.session_state.get('log_msg'):st.info(st.session_state.pop('log_msg'))
 st.title('Crack del Campo | Pulverizadoras')
 st.caption('Seguimiento de adopción tecnológica | Basic y Elite')
-@st.cache_data(ttl=3600)
-def cargar():return cargar_datos()
-try:df=cargar()
+@st.cache_data(ttl=300)
+def cargar(version='fechas_corregidas_v2'):
+    return cargar_datos()
+# Cambiar el argumento de versión invalida la caché anterior de Streamlit.
+try:df=cargar('fechas_corregidas_v2')
 except Exception as e:
     st.error('No se pudieron cargar los datos. Revisá la configuración de GitHub y la fuente tecnológica.')
     with st.expander('Detalle técnico'):st.exception(e)
@@ -75,6 +77,9 @@ except Exception as exc:
     st.stop()
 
 def fecha_segura(col):
+    # Conservar fechas ya convertidas por data_loader.
+    if pd.api.types.is_datetime64_any_dtype(col):
+        return col.dt.normalize()
     # Soporta fechas con hora de Operations Center y fechas ISO.
     texto = col.astype('string').str.strip()
     ddmmyyyy = texto.str.extract(r'^(\d{1,2}/\d{1,2}/\d{4})', expand=False)
