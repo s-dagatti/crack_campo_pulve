@@ -63,7 +63,37 @@ except Exception as e:
     st.error('No se pudieron cargar los datos. Revisá la configuración de GitHub y la fuente tecnológica.')
     with st.expander('Detalle técnico'):st.exception(e)
     st.stop()
-for c in ('fecha_inicio','fecha_fin'):df[c]=pd.to_datetime(df[c],errors='coerce')
+# La población del desafío es exclusivamente la base de inscriptos de GitHub.
+# Nunca contamos todas las máquinas del histórico de Operations Center.
+try:
+    inscriptos_raw, _, _ = cargar_clientes_github()
+    inscriptos = normalizar_encabezados(inscriptos_raw, COLUMN_MAPPING_CLIENTES)
+    series_inscriptas = set(inscriptos['numero_serie'].dropna().map(normalizar_numero_serie_valor))
+    series_inscriptas.discard('')
+except Exception as exc:
+    st.error(f'No se pudo validar la base de participantes: {exc}')
+    st.stop()
+
+def fecha_segura(col):
+    # Soporta fechas con hora de Operations Center y fechas ISO.
+    texto = col.astype('string').str.strip()
+    ddmmyyyy = texto.str.extract(r'^(\d{1,2}/\d{1,2}/\d{4})', expand=False)
+    fecha_local = pd.to_datetime(ddmmyyyy, format='%d/%m/%Y', errors='coerce')
+    fecha_iso = pd.to_datetime(texto.where(ddmmyyyy.isna()), errors='coerce', format='mixed')
+    return fecha_local.fillna(fecha_iso).dt.normalize()
+
+for c in ('fecha_inicio','fecha_fin'):
+    df[c] = fecha_segura(df[c])
+df['numero_serie'] = df['numero_serie'].map(normalizar_numero_serie_valor)
+maquinas_historico = df['numero_serie'].nunique()
+min_historico = df['fecha_inicio'].min()
+max_historico = df['fecha_fin'].max()
+df = df[df['numero_serie'].isin(series_inscriptas)].copy()
+# Mantener los participantes aun si no tienen datos de tecnología.
+if df.empty:
+    st.error('No hubo coincidencias entre los números de serie de participantes y el histórico.')
+    st.stop()
+
 def consolidar(d):
     if d.empty:return d.copy()
     cols=list(dict.fromkeys(BASIC+ELITE+['ocio_controlable']))
@@ -77,13 +107,16 @@ def scorefmt(x):return 'Sin datos' if pd.isna(x) else f'{x:.1f}'
 def evolucion(d,cols):
     if d.empty:return pd.DataFrame()
     return d.dropna(subset=['fecha_fin']).groupby('fecha_fin')[cols].mean().sort_index()
-minf=df.fecha_inicio.min();maxf=df.fecha_fin.max()
+minf=min_historico;maxf=max_historico
 st.sidebar.header('Filtros')
 suc=st.sidebar.selectbox('Sucursal',['Todas']+sorted(x for x in df.sucursal.fillna('').unique() if x and x!='N/A'))
 orgs=sorted(x for x in (df[df.sucursal.eq(suc)] if suc!='Todas' else df).organizacion.fillna('').unique() if x)
 org=st.sidebar.multiselect('Organización',orgs)
 inter=st.sidebar.selectbox('Necesidad de intervención',['Todas','INTERVENCIÓN NECESARIA','INTERVENCIÓN MODERADA','NO REQUIERE INTERVENCIÓN','SIN DATOS'])
-periodo=st.sidebar.date_input('Período',value=(minf.date(),maxf.date()) if pd.notna(minf) and pd.notna(maxf) else ())
+if pd.isna(minf) or pd.isna(maxf):
+    st.error('No se encontraron fechas válidas en la base histórica consolidada. Revisá fecha_inicio y fecha_fin en utils/data_loader.py.')
+    st.stop()
+periodo=st.sidebar.date_input('Período',value=(minf.date(),maxf.date()),min_value=minf.date(),max_value=maxf.date())
 base=df.copy()
 if suc!='Todas':base=base[base.sucursal.eq(suc)]
 if org:base=base[base.organizacion.isin(org)]
@@ -94,7 +127,9 @@ base=base[base.numero_serie.isin(periodo_df.numero_serie)]
 st.sidebar.caption(f'{len(periodo_df)} máquinas seleccionadas')
 with st.expander('Diagnóstico de datos y filtros'):
     st.write('Registros de máquinas y semanas cargados:', len(df))
-    st.write('Máquinas únicas:', df['numero_serie'].nunique())
+    st.write('Máquinas distintas en histórico antes de filtrar:', maquinas_historico)
+    st.write('Máquinas inscriptas en CSV:', len(series_inscriptas))
+    st.write('Máquinas inscriptas presentes en histórico:', df['numero_serie'].nunique())
     st.write('Registros con AutoTrac:', df['autotrac'].notna().sum())
     st.write('Registros con control de secciones:', df['control_secciones'].notna().sum())
     st.write('Registros después de filtros:', len(base))
