@@ -209,16 +209,25 @@ def informe_pdf(row,cat,serie_h,desde,hasta,recomendaciones,rank,total):
 
     # Gráfico elevado y leyenda situada dentro de un espacio reservado.
     # La última línea de recomendaciones comienza en y=.211.
-    chart_y = .385 if cat == 'ELITE' else .395
-    texto(.07, chart_y + .080, 'EVOLUCIÓN SEMANAL', 11, '#166534', True)
-    ax = fig.add_axes([.12, chart_y - .015, .77, .095])
+    chart_y = .345 if cat == 'ELITE' else .365
+    texto(.07, chart_y + .112, 'EVOLUCIÓN SEMANAL', 11, '#166534', True)
+    ax = fig.add_axes([.12, chart_y, .77, .087])
     ev = evolucion(serie_h, cols)
     if not ev.empty and ev.notna().any().any():
         for c in cols:
-            if ev[c].notna().any():
-                ax.plot(ev.index, ev[c], marker='o', markersize=2, label=nombres[c])
+            valores = ev[c].astype(float)
+            if valores.notna().any():
+                # Interpolación temporal SOLO entre semanas con datos.
+                # No se extrapolan semanas anteriores o posteriores.
+                interpolados = valores.interpolate(method='time', limit_area='inside')
+                linea, = ax.plot(ev.index, interpolados, linewidth=1.25,
+                                 label=nombres[c])
+                # Los puntos representan únicamente mediciones reales.
+                reales = valores.dropna()
+                ax.scatter(reales.index, reales.values, s=8, zorder=3,
+                           color=linea.get_color())
         ax.legend(fontsize=5.2, ncol=3, loc='upper center',
-                  bbox_to_anchor=(.5, -.43), frameon=False,
+                  bbox_to_anchor=(.5, -.58), frameon=False,
                   columnspacing=.7, handlelength=1.2)
     else:
         ax.text(.5, .5, 'Sin datos semanales', ha='center', va='center', transform=ax.transAxes)
