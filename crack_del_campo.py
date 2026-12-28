@@ -56,11 +56,21 @@ st.sidebar.caption('Usuario: '+st.session_state['pulv_usuario'])
 if st.session_state.get('log_msg'):st.info(st.session_state.pop('log_msg'))
 st.title('Crack del Campo | Pulverizadoras')
 st.caption('Seguimiento de adopción tecnológica | Basic y Elite')
-@st.cache_data(ttl=300)
-def cargar(version='fechas_corregidas_v2'):
-    return cargar_datos()
-# Cambiar el argumento de versión invalida la caché anterior de Streamlit.
-try:df=cargar('fechas_corregidas_v2')
+# Carga directa de datos
+# Temporalmente sin caché para verificar las fuentes
+
+try:
+    df = cargar_datos()
+
+except Exception as e:
+    st.error(
+        "No se pudieron cargar los datos del tablero."
+    )
+
+    with st.expander("Detalle técnico"):
+        st.exception(e)
+
+    st.stop()
 except Exception as e:
     st.error('No se pudieron cargar los datos. Revisá la configuración de GitHub y la fuente tecnológica.')
     with st.expander('Detalle técnico'):st.exception(e)
