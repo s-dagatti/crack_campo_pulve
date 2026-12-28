@@ -119,7 +119,38 @@ orgs=sorted(x for x in (df[df.sucursal.eq(suc)] if suc!='Todas' else df).organiz
 org=st.sidebar.multiselect('Organización',orgs)
 inter=st.sidebar.selectbox('Necesidad de intervención',['Todas','INTERVENCIÓN NECESARIA','INTERVENCIÓN MODERADA','NO REQUIERE INTERVENCIÓN','SIN DATOS'])
 if pd.isna(minf) or pd.isna(maxf):
-    st.error('No se encontraron fechas válidas en la base histórica consolidada. Revisá fecha_inicio y fecha_fin en utils/data_loader.py.')
+
+    st.error("No se pudieron determinar las fechas históricas.")
+
+    st.subheader("Diagnóstico de fechas")
+
+    st.write("Cantidad de registros:", len(df))
+
+    st.write("Columnas disponibles:")
+    st.write(df.columns.tolist())
+
+    st.write("Tipo de dato de las fechas:")
+    st.write(df[["fecha_inicio", "fecha_fin"]].dtypes)
+
+    st.write("Fechas válidas:")
+    st.write({
+        "fecha_inicio": int(df["fecha_inicio"].notna().sum()),
+        "fecha_fin": int(df["fecha_fin"].notna().sum())
+    })
+
+    st.write("Primeros registros:")
+    st.dataframe(
+        df[
+            [
+                "numero_serie",
+                "fecha_inicio",
+                "fecha_fin",
+                "autotrac",
+                "control_secciones"
+            ]
+        ].head(10)
+    )
+
     st.stop()
 periodo=st.sidebar.date_input('Período',value=(minf.date(),maxf.date()),min_value=minf.date(),max_value=maxf.date())
 base=df.copy()
