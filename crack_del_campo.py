@@ -10,7 +10,7 @@ from utils.data_loader import cargar_datos, normalizar_encabezados, COLUMN_MAPPI
 from utils.metrics import BASIC, ELITE, calcular_scores, clasificar
 from utils.github_clientes import cargar_clientes_github, guardar_clientes_github, normalizar_numero_serie_valor
 
-st.set_page_config(page_title='Crack del Campo | Pulverizadoras',page_icon='🌱',layout='wide')
+st.set_page_config(page_title='Crack del Campo | Pulverizadoras',page_icon='💧',layout='wide')
 REGISTRO_REPO='suyai-d/reportes-seguridad-db'
 def github_log(method,archivo,payload=None):
     token=st.secrets.get('GITHUB_TOKEN','')
