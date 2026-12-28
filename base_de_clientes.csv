@@ -1,0 +1,68 @@
+﻿maquina;tipo;organizacion;sucursal;categoria;numero_serie;org_id;operario;cliente;telefono_operario;telefono_cliente;pais;provincia;ciudad
+1NW4030MVSF250519;Pulverizadora;GIACONE DANIEL HUMBERTO;N/A;BASIC;1NW4030MVSF250519;473699;Agustin Giacone;;3512 37-2003;;Argentina;Córdoba;
+M 4030;Pulverizadora;AGRO ARCANDO SAS;N/A;BASIC;1NW4030MALF200027;592233;Maximiliano Arcando ;;3534 24-9415;;Argentina;Córdoba;
+N04730X005487;Pulverizadora;MONTI RENE Y MONTI MARCELO;N/A;BASIC;N04730X005487;7037655;Danilo Vega;;3574 44-3765;;Argentina;Córdoba;
+4730 Hermes;Pulverizadora;EL CRICHO S.R.L ;N/A;BASIC;1NW4730XLH0055346;283803;German Bruno;;3575 40-3144;;Argentina;Córdoba;La Para
+PLA 3300;Pulverizadora;AGROPECUARIA EL HORNERO SA;N/A;BASIC;1YE3300CTNA008281;5748738;Cesar Escalada;;3857 47-3913;;Argentina;Córdoba;Villa Trinidad
+PLA 9193;Pulverizadora;Terra Nera;N/A;BASIC;1YE3300CLSA009193;6127606;Estefano Sacco;;351 390-2079;;Argentina;Córdoba;Santiago Temple
+1YE3300CPNA008248;Pulverizadora;FISSORE OSCAR Y RAUL;N/A;BASIC;1YE3300CPNA008248;471463;sin contacto;;sin contacto;;Argentina;Córdoba;Marull
+PLA 8367;Pulverizadora;PRIOTTISERGIO;N/A;BASIC;1YE3300FHPM008367;603852;Nahuel;;3562 56-4973;;Argentina;Córdoba;Morteros
+PLA 9125;Pulverizadora;PRIOTTISERGIO;N/A;BASIC;1YE3300FPRA009125;603852;Nahuel;;3562 56-4973;;Argentina;Córdoba;Morteros
+PLA 3300;Pulverizadora;FAVARO SERVICIOS AGROPECUARIOS SRL;N/A;BASIC;1YE330CCPA009058;5917037;Juan Favaro;;3491 50-3963;;Argentina;Córdoba;Hersilia
+PLA 3600;Pulverizadora;AGUSTIN BALDINI;N/A;BASIC;1YE3600FAPA009007;468911;Agustin Baldini;;3491 40-5751;;Argentina;Córdoba;Villa Trinidad
+PLA 9005;Pulverizadora;Magnano Enrique Andres;N/A;BASIC;1YE3600FCPA009005;5923078;Rolando Lopez;;3491 55-4706;;Argentina;Córdoba;Villa Trinidad
+3600;Pulverizadora;TecnoCalchinSRL;N/A;BASIC;1YE3600FJSA009089;7250323;Daniel Masera;;3573 51-3104;;Argentina;Córdoba;Calchin
+PLA 3600MD BT;Pulverizadora;DOGLIANI ALEJANDRO JOSE;N/A;BASIC;1YE3600FPNA008297;359558;Nicolas Dogliani;;3533 58-9676;;Argentina;Córdoba;Sacanta
+4730;Pulverizadora;GIANAGRO SAS;N/A;BASIC;N04730X005486;587263;;;;;Argentina;Córdoba;Colonia Tirolesa
+1NW4030MVRF250353;Pulverizadora;PARMENTIER SRL;N/A;BASIC;1NW4030MVRF250353;2967581;;;;;Argentina;Córdoba;Villa Dolores
+4030M N°1;Pulverizadora;H&H Outfitters SA;N/A;ELITE;1NW4030MVKF190208;308408;Miles Mendoza;;+54 9 3731 45-8279;;Argentina;Chaco;Charata
+4030M N2;Pulverizadora;H&H Outfitters SA;N/A;ELITE;1NW4030MKSF250564;308408;Joaquín Castaño;;+54 9 3731 51-8687;;Argentina;Chaco;Charata
+4730 N°1;Pulverizadora;H&H Outfitters SA;N/A;BASIC;1NW4730XJH0055387;308408;Gaspar Valenzuela;;+54 9 3735 47-5662;;Argentina;Chaco;Charata
+4730 N°2;Pulverizadora;H&H Outfitters SA;N/A;ELITE;1NW4730XHJ0055998;308408;Ramón Veliz;;+54 9 364 473-6399;;Argentina;Chaco;Charata
+M4040 Vaccarini Hns.;Pulverizadora;VACCARIN CESAR Y VACCARINI LEANDRO;N/A;BASIC;1NW4040MJSF250278;356035;Cesar Vaccarini;;+54 9 3571 69-3373;;Argentina;Córdoba;Corralito
+OSCAR TORTI M4040;Pulverizadora;TEREPINO SA;N/A;ELITE;1NW4040MASF250186;277858;Chiavazza Héctor Marcelo;;54 9 3534 24-7785;;Argentina;Córdoba;Hernando
+PLA - 3600;Pulverizadora;CAMPETELLA;N/A;BASIC;1YE3600FNA08050;277819;Campetella Miguel;;+54 9 3514 03-0534;;Argentina;Córdoba;Bouwer
+PLA 3300 - 8080 N°1;Pulverizadora;MADARO SRL;N/A;BASIC;1YE3300CANA008080;406172;ADRIAN MOYANO;;3846414501;;Argentina;Córdoba;Córdoba
+PLA 9130;Pulverizadora;LA TAJADA;N/A;BASIC;1YE3300CCRA009130;499663;;;;;Argentina;Córdoba;Córdoba
+PLA 3300 - 9057 N°2;Pulverizadora;MADARO SRL;N/A;BASIC;1YE3300CEPA009057;406172;WILSON SORIA;;3846496953;;Argentina;Córdoba;Córdoba
+PLA 3300 | Szemintowski;Pulverizadora;METALURGICA SZEMINTOWSKI;N/A;BASIC;1YE3300CERA009126;5963274;Juan Carlos Szemintowski;;3731409079;;Argentina;Córdoba;Las Breñas
+PLA 3300 - Juan Luppi;Pulverizadora;SOCIEDAD JSE;N/A;BASIC;1YE3300CJTA009237;4511541;EDUARDO LUPI;;+54 9 3516 31-6824;;Argentina;Córdoba;Bouwer
+PLA 3300 - 9081 N°3;Pulverizadora;MADARO SRL;N/A;BASIC;1YE3300CKP009081;406172;SERGIO BARRAZA ;;3846414359;;Argentina;Córdoba;Córdoba
+PLA 3300 Cordoba;Pulverizadora;H&H Outfitters SA;N/A;BASIC;1YE3300CKSA009199;308408;Juan Astrada;;+54 9 3525 54-1457;;Argentina;Córdoba;Córdoba
+PLA 7748;Pulverizadora;LA TAJADA;N/A;BASIC;1YE3300PLA0007748;499663;;;;;Argentina;Córdoba;Córdoba
+PLA BY 3300 GD BT 2625;Pulverizadora;LONDERO PEDRO LUIS;N/A;BASIC;7939;547251;Lorenzo Londero;;+54 9 3512 41-2980;;Argentina;Córdoba;Córdoba
+YORI PLA 2900;Pulverizadora;YORI GUILLERMO IVAN;N/A;BASIC;1YE2900CHRM009022;5938225;;;;;Argentina;Córdoba;Río Tercero
+1YE3300CTNA008152;Pulverizadora;Agrosavoretti;N/A;BASIC;1YE3300CTNA008152;597251;Leandro Savoreti;;3572 44-2722;;Argentina;Córdoba;Toledo
+M4040;Pulverizadora;PAGAN HNOS;N/A;ELITE;1NW4040MASF250348;450652;Raul Pagan;;3547 46-9659;;Argentina;Córdoba;Despeñaderos
+COMBA PLA 3.300;Pulverizadora;COMBA ODER AGUSTIN;N/A;BASIC;1YE3300FHPA009018;591469;Agustin Comba;;3571 52-2937;;Argentina;Córdoba;Pilar
+PLA 3300 - Machado Víctor;Pulverizadora;MACHADO VICTOR GABRIEL;N/A;BASIC;1YE3300FVPA009063;5962476;Machado Victor Gabriel;;3572 43-6257;;Argentina;Córdoba;Laguna Larga
+PLA 3600 Coletta Marcelo;Pulverizadora;COLETTA;N/A;BASIC;1YE3600FCRA009033;385734;Marcelo Coletta;;3532 49-6823;;Argentina;Córdoba;Oliva
+PLA 3600;Pulverizadora;BELTRAMO RICARDO, LUIS, JESUS Y JOSE SH;N/A;BASIC;1YE3600FEPA009013;422576;Jesus Beltramo;;3572 43-6801;;Argentina;Córdoba;Oncativo
+PLA 3600 Pedro Cravero;Pulverizadora;Cravero Pedro ;N/A;BASIC;1YE3600FVSA009080;528873;;;3532 41-5205;;Argentina;Córdoba;Colazo
+PLA 3300;Pulverizadora;CALCAGNI GONZALO;N/A;BASIC;7687;8295160;Gonzalo Calcagni;;3572 40-4532;;Argentina;Córdoba;Laguna Larga
+SOL SRL - PLA 3300 MD;Pulverizadora;SOL SRL;N/A;BASIC;7948;4114801;Martin Albano;;3572 44-1499;;Argentina;Córdoba;Costa Sacate
+PLA 3300;Pulverizadora;CEREALES NORTE SA;N/A;BASIC;1YE3300CCSA009182;5898519;Emiliano Schneider ;;3575487770;;Argentina;Córdoba;La Puerta
+Pulverizadora 4025M Jensen;Pulverizadora;JENSEN CARLOS DARIO;N/A;BASIC;1NW4025MKK0190436;479802;Luis Garello ;;3575656786;;Argentina;Córdoba;Córdoba
+PLA 3600;Pulverizadora;TOLOSA JORGE ALBERTO;N/A;BASIC;1YE3600FPPA009016;395405;Deniss Torres;;3574651328;;Argentina;Córdoba;Villa Fontana
+PF6L913;Pulverizadora;FLAVIO ELIAN TERNAVACIO;N/A;BASIC;PF6L913;6059892;Flavio Ternavacio ;;3574406910;;Argentina;Córdoba;La Puerta
+PLA 2900 | Felipe Martínez;Pulverizadora;MARTINEZ FELIPE;N/A;BASIC;1YE2900CARM009034;6025016;Orlando Ipe;;+54 9 3525 61-7011;;Argentina;Córdoba;Jesus María
+PLA 2900 | Estancia La Paz;Pulverizadora;ESTANCIA LA PAZ SA;N/A;BASIC;1YE2900CJPM008362;6024672;Chacho;;+54 9 3512 25-6866;;Argentina;Córdoba;Ascochinga
+1YE3300CHRA009089;Pulverizadora;SALGUERO MANOLO DARIO;N/A;BASIC;1YE3300CHRA009089;5767211;;;;;Argentina;Córdoba;San José de la Dormida
+PLA 3300 | José Pierangeli;Pulverizadora;PIERANGELI RODOLFO JOSÉ;N/A;BASIC;1YE3300CPRA009129;2789141;Franco Pierangeli;;+54 9 3584 31-1636;;Argentina;Córdoba;Villa de Totoral
+Pla 3300 p11;Pulverizadora;NUEVO CENTENARIO SA;N/A;BASIC;1YE3300CPSA009203;4523321;;;;;Argentina;Córdoba;Villa de Totoral
+Pulverizadora Pla 3300;Pulverizadora;CARRARA SANTIAGO LUIS;N/A;BASIC;1YE3300FHPA008368;2876661;;;;;Argentina;Córdoba;Monte de Rosario
+1NW4030MARF250337;Pulverizadora;La Soledad;N/A;ELITE;1NW4030MARF250337;277699;Alfredo Stelter;;3525541240;;Argentina;Córdoba;Córdoba
+1NW4030MLSF250412;Pulverizadora;VACA FERNANDO DANIEL;N/A;ELITE;1NW4030MLSF250412;613183;Marcos ;;3525479077;;Argentina;Córdoba;Cañada de Luque
+1NW4030MTTF251101;Pulverizadora;DE GIORGIO VICTOR HUGO;N/A;ELITE;1NW4030MTTF251101;413239;Fabián Angulo;;+54 9 3525 54-6482;;Argentina;Córdoba;Colonia Caroya
+Pulverizadora Pla 3600;Pulverizadora;CRAGNOLINI CLAUDIA DEL VALLE GRION JOAQUIN SS;N/A;BASIC;1YE3600FTPA008351;4439841;Nicolas Conradi;;3525454800;;Argentina;Córdoba;Colonia Caroya
+PLA 3300 | NS 7776;Pulverizadora;SEGASTRE SA;N/A;BASIC;7776;6008666;Enzo Segastre;;+54 9 3524 42-5657;;Argentina;Córdoba;Villa Walcarlde
+1NW4040MKSF250280;Pulverizadora;RUIZ MARCELO ALBERTO;N/A;ELITE;1NW4040MKSF250280;530850;Jorge GUSI Acosta ;;+54 9 3537 31-5490;;Argentina;Córdoba;Jesús María
+3300PLA;Pulverizadora;JULIAN PERESSINI;N/A;BASIC;1YE3300FPNA008065;491313;Daniel Prosperi;;+54 9 3525 62-9429;;Argentina;Córdoba;Colonia Caroya
+4730 DEGIORGIO NUEVA;Pulverizadora;DE GIORGIO SA;N/A;ELITE;1NW4730XKJ0055992;324409;Rafael;;3525500599;;Argentina;Córdoba;Colonia Caroya
+4730 De Giorgio Victor;Pulverizadora;DE GIORGIO VICTOR HUGO;N/A;ELITE;N04730X008066;413239;Fabián Angulo;;+54 9 3525 54-6482;;Argentina;Córdoba;Colonia Caroya
+M4040;Pulverizadora;TRANSPORTE EL AGUILA SA;N/A;ELITE;1NW4040MTTF250374;579120;Ignacio;;3875807525;;Argentina;Córdoba;Colonia Caroya
+M4040 Pulverizadora Rodriguez;Pulverizadora;LUIS MARIA RODRIGUEZ;N/A;BASIC;1NW4040MTLF200008;495864;Sergio Acosta;;+54 9 3522 45-1524;;Argentina;Córdoba;Jesús María
+PLA 3600;Pulverizadora;AGROPECUARIA LAS MARIAS SA;N/A;BASIC;1YE3600FCPA008338;410201;Gustavo ludueña;;3512175431;;Argentina;Córdoba;Córdoba
+Pulve_PLA;Pulverizadora;TRANSPORTE EL AGUILA SA;N/A;BASIC;1YE3300FHNA008108;579120;Jorge Ludueña;;3525622440;;Argentina;Córdoba;Colonia Caroya
+PULVERIZADORA 4730  tirolesa;Pulverizadora;Maifer;N/A;ELITE;1NW4730XTH0055384;277958;Nery Saldaña;;3515955964;;Argentina;Córdoba;Colonia Tirolesa
+PULVERIZADORA 4730 totoral;Pulverizadora;Maifer;N/A;BASIC;1NW4730XCE0001844;277958;Jose leiva;;3512371284;;Argentina;Córdoba;Colonia Tirolesa
